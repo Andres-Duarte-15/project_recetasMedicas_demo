@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Recetas Medicas{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand ms-3" href="#">
+                <i class="bi bi-hospital"></i>
+            </a>
+
+            <div class="d-flex me-auto">
+                <span class="navbar-text text-white fw-semibold">
+                    Recetas Medicas
+                </span>
+            </div>
+
+            <!-- Info usuario -->
+            {% if request.session.usuario_id %}
+            <div class="d-flex align-items-center text-white me-4">
+                <div class="me-3 text-end">
+                    <div class="p-2 bg-light text-dark rounded shadow-sm">
+                        <div class="fw-bold m-0">
+                            {{ request.session.usuario_nombre }}
+                        </div>
+                        <small class="text-secondary">
+                            Rol: {{ request.session.usuario_rol|capfirst }}
+                        </small>
+                    </div>
+                </div>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
