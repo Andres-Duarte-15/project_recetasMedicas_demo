@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.forms import modelformset_factory
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from usuarios.decorators import medico_required, farmaceutico_required, paciente_required
 from .models import RecetaMedica, RecetaMedicamento
 from .forms import RecetaForm, RecetaMedicamentoForm
@@ -65,9 +66,28 @@ def listar_recetas_farmaceutico(request):
     recetas = RecetaMedica.objects.filter(estado="Emitida")
     return render(request, "receta_medica/listar_recetas_farmaceutico.html", {"recetas": recetas})
 
+@login_required
 def detalle_receta(request, receta_id):
     receta = get_object_or_404(RecetaMedica, id=receta_id)
-    return render(request, "receta_medica/detalle_receta.html", {"receta": receta})
+
+    # Seguridad: solo el médico que la emitió, el paciente dueño o un farmacéutico pueden verla
+    if (
+        request.user != receta.paciente
+        and request.user != receta.medico
+        and request.user.rol != "farmaceutico"
+    ):
+        return render(request, "usuarios/no_autorizado.html")
+
+    items = receta.items.all()  # medicamentos de la receta
+
+    return render(
+        request,
+        "receta_medica/detalle_receta.html",
+        {
+            "receta": receta,
+            "items": items
+        }
+    )
 
 @farmaceutico_required
 def dispensar_receta(request, receta_id):
@@ -102,3 +122,26 @@ def anular_receta(request, receta_id):
     receta.save()
     messages.success(request, "Receta anulada.")
     return redirect("listar_recetas_medico")
+
+@farmaceutico_required
+def buscar_recetas(request):
+    receta = None
+    rut_buscar = request.GET.get("rut")
+
+    if rut_buscar:
+        receta = RecetaMedica.objects.filter(
+            paciente__rut=rut_buscar
+        ).order_by('-fechaEmision')
+
+    return render(request, "receta_medica/buscar_receta.html", {
+        "recetas": receta,
+        "rut": rut_buscar
+    })
+
+@farmaceutico_required
+def detalle_receta_farmaceutico(request, receta_id):
+    receta = get_object_or_404(RecetaMedica, id=receta_id)
+    return render(request, "receta_medica/detalle_receta_farmaceutico.html", {
+        "receta": receta
+    })
+

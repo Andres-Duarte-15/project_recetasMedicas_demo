@@ -1,0 +1,22 @@
+{% extends 'usuarios/base_dashboard.html' %}
+
+{% block titulo %}Dashboard Farmacéutico{% endblock %}
+
+{% block contenido %}
+<h2>Bienvenido {{ request.user.first_name }}</h2>
+<hr>
+
+<div class="list-group">
+    <a href="{% url 'listar_medicamentos' %}" class="list-group-item list-group-item-action">
+        Ver Listado de Medicamentos
+    </a>
+
+    <a href="{% url 'agregar_stock' %}" class="list-group-item list-group-item-action">
+        Agregar Stock
+    </a>
+
+    <a href="{% url 'buscar_receta' %}" class="list-group-item list-group-item-action">
+        Buscar Receta por RUT
+    </a>
+</div>
+{% endblock %}

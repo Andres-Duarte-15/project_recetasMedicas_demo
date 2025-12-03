@@ -1,0 +1,22 @@
+{% extends 'usuarios/base_dashboard.html' %}
+
+{% block titulo %}Panel Médico{% endblock %}
+
+{% block contenido %}
+<h2>Bienvenido Dr. {{ request.user.first_name }}</h2>
+<hr>
+
+<div class="list-group">
+    <a href="{% url 'listar_pacientes' %}" class="list-group-item list-group-item-action">
+        Ver Pacientes
+    </a>
+
+    <a href="{% url 'listar_recetas_medico' %}" class="list-group-item list-group-item-action">
+        Ver Mis Recetas Emitidas
+    </a>
+
+    <a href="{% url 'crear_receta' %}" class="list-group-item list-group-item-action">
+        Crear Nueva Receta
+    </a>
+</div>
+{% endblock %}

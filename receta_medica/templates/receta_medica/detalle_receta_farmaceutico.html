@@ -1,0 +1,40 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block titulo %}Detalle de Receta{% endblock %}
+
+{% block contenido %}
+<h2>Receta #{{ receta.id }}</h2>
+<hr>
+
+<p><strong>Médico:</strong> {{ receta.nombreMedico }}</p>
+<p><strong>Paciente:</strong> {{ receta.nombrePaciente }}</p>
+<p><strong>Fecha:</strong> {{ receta.fechaEmision }}</p>
+<p><strong>Estado:</strong> {{ receta.estado }}</p>
+
+<hr>
+<h3>Medicamentos</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Medicamento</th>
+        <th>Dosis</th>
+        <th>Duración</th>
+    </tr>
+
+    {% for item in receta.items.all %}
+    <tr>
+        <td>{{ item.medicamento.nombreMedicamento }}</td>
+        <td>{{ item.dosis }}</td>
+        <td>{{ item.duracion }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if receta.estado == "Emitida" %}
+<form action="{% url 'dispensar_receta' receta.id %}" method="POST">
+    {% csrf_token %}
+    <button class="btn btn-success">Marcar como Dispensada</button>
+</form>
+{% endif %}
+
+{% endblock %}

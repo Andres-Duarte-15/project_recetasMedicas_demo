@@ -1,0 +1,18 @@
+{% extends 'usuarios/base_dashboard.html' %}
+
+{% block titulo %}Panel Administrador{% endblock %}
+
+{% block contenido %}
+<h2>Panel de Administración</h2>
+<hr>
+
+<div class="list-group">
+    <a href="{% url 'listar_usuarios' %}" class="list-group-item list-group-item-action">
+        Gestión de Usuarios
+    </a>
+
+    <a href="{% url 'listar_recetas_admin' %}" class="list-group-item list-group-item-action">
+        Todas las Recetas
+    </a>
+</div>
+{% endblock %}
