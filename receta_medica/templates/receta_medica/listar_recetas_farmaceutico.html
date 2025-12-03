@@ -1,0 +1,31 @@
+<h2>Recetas Pendientes de Dispensación</h2>
+
+<table class="table table-bordered">
+<tr>
+    <th>ID</th>
+    <th>Paciente</th>
+    <th>Médico</th>
+    <th>Fecha</th>
+    <th>Estado</th>
+    <th>Acciones</th>
+</tr>
+
+{% for r in recetas %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.nombrePaciente }}</td>
+    <td>{{ r.nombreMedico }}</td>
+    <td>{{ r.fechaEmision }}</td>
+    <td>{{ r.estado }}</td>
+    <td>
+        <a href="{% url 'detalle_receta' r.id %}" class="btn btn-info">Ver</a>
+
+        {% if r.estado == "Emitida" %}
+        <a href="{% url 'dispensar_receta' r.id %}" class="btn btn-success">
+            Dispensar
+        </a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
