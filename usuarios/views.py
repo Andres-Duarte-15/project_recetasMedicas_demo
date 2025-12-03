@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.contrib.auth.decorators import login_required
+from usuarios.decorators import medico_required, farmaceutico_required, paciente_required
 from django.contrib import messages
-
 from .forms import LoginForm
 from .models import Usuario
+from receta_medica.models import RecetaMedica
 
 def login_usuario(request):
     if request.method == "POST":
@@ -57,3 +59,20 @@ def login_usuario(request):
 def logout_usuario(request):
     logout(request)
     return redirect("login_usuario")
+
+@login_required
+def dashboard_medico(request):
+    # Validación del rol
+    if request.user.rol != "medico":
+        return redirect("login")  # O página 403 personalizada
+
+    recetas = RecetaMedica.objects.filter(medico=request.user)
+
+    return render(request, "usuarios/dashboard_medico.html", {
+        "recetas": recetas
+    })
+
+@login_required
+@paciente_required
+def dashboard_paciente(request):
+    return render(request, "usuarios/paciente_dashboard.html")

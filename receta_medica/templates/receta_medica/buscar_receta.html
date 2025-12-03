@@ -1,0 +1,47 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block title %}Buscar Receta{% endblock %}
+
+{% block contenido %}
+<h2>Buscar Receta por RUT</h2>
+<hr>
+
+<form method="GET">
+    <input 
+        type="text" 
+        name="rut" 
+        class="form-control"
+        placeholder="Ingrese RUT (12.345.678-9)"
+        value="{{ rut }}">
+    <button class="btn btn-primary mt-2">Buscar</button>
+</form>
+
+{% if recetas %}
+<hr>
+<h3>Resultados</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Paciente</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for r in recetas %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.nombrePaciente }}</td>
+        <td>{{ r.fechaEmision }}</td>
+        <td>{{ r.estado }}</td>
+        <td>
+            <a href="{% url 'detalle_receta_farmaceutico' r.id %}" class="btn btn-info">
+                Ver Detalle
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
