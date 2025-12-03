@@ -1,0 +1,22 @@
+<h2>Crear Receta Médica</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h4>Datos del paciente</h4>
+    {{ form.as_p }}
+
+    <hr>
+
+    <h4>Medicamentos</h4>
+    {{ formset.management_form }}
+
+    {% for f in formset %}
+        <div class="border p-2 mb-2">
+            {{ f.as_p }}
+        </div>
+    {% endfor %}
+
+    <button class="btn btn-primary">Crear Receta</button>
+</form>
+
