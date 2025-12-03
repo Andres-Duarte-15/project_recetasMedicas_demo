@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Detalle del Paciente</h2>
+
+    <ul class="list-group mt-3">
+        <li class="list-group-item"><strong>RUT:</strong> {{ paciente.rut }}</li>
+        <li class="list-group-item"><strong>Nombre:</strong> {{ paciente.nombre }}</li>
+        <li class="list-group-item"><strong>Edad:</strong> {{ paciente.edad }}</li>
+        <li class="list-group-item"><strong>Correo:</strong> {{ paciente.correo }}</li>
+        <li class="list-group-item"><strong>Teléfono:</strong> {{ paciente.telefono }}</li>
+    </ul>
+
+    <div class="mt-4">
+        <a class="btn btn-success" href="{% url 'crear_receta' paciente.id %}">Crear Receta para este paciente</a>
+    </div>
+
+    <hr>
+
+    <h4>Recetas</h4>
+    <ul>
+        {% if recetas %}
+            {% for r in recetas %}
+                <li>Receta #{{ r.id }} — {{ r.fecha_emision|date:"Y-m-d" }} — Estado: {{ r.estado }}</li>
+            {% endfor %}
+        {% else %}
+            <li>Sin recetas registradas.</li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

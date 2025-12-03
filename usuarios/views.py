@@ -1,7 +1,10 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
+from .models import Usuario, Medico, Paciente
+from receta_medica.models import Receta
 
 from .forms import LoginForm
 from .models import Usuario
@@ -57,3 +60,53 @@ def login_usuario(request):
 def logout_usuario(request):
     logout(request)
     return redirect("login_usuario")
+
+@login_required
+def medico_dashboard(request):
+    # comprobamos que realmente sea médico
+    usuario = Usuario.objects.get(user=request.user)
+
+    if usuario.rol != "medico":
+        return render(request, "usuarios/no_autorizado.html")
+
+    return render(request, "usuarios/medico/dashboard.html")
+
+@login_required
+def medico_pacientes(request):
+    # validar rol
+    try:
+        perfil = request.user.usuario
+    except Usuario.DoesNotExist:
+        return render(request, "usuarios/no_autorizado.html")
+
+    if perfil.rol != "medico":
+        return render(request, "usuarios/no_autorizado.html")
+
+    pacientes = Paciente.objects.all().order_by("nombre")
+    return render(request, "usuarios/lista_pacientes_medico.html", {"pacientes": pacientes})
+
+@login_required
+def medico_paciente_detalle(request, paciente_id):
+    # validar rol
+    try:
+        perfil = request.user.usuario
+    except Usuario.DoesNotExist:
+        return render(request, "usuarios/no_autorizado.html")
+
+    if perfil.rol != "medico":
+        return render(request, "usuarios/no_autorizado.html")
+
+    paciente = get_object_or_404(Paciente, id=paciente_id)
+
+    # si existe modelo Receta y quieres mostrar recetas del paciente:
+    recetas = []
+    try:
+        recetas = Receta.objects.filter(paciente__usuario__id=paciente.usuario.id).order_by("-fecha_emision")
+    except Exception:
+        # si receta_medica no está lista aún, lo ignoramos
+        recetas = []
+
+    return render(request, "usuarios/detalles_pacientes.html", {
+        "paciente": paciente,
+        "recetas": recetas
+    })
