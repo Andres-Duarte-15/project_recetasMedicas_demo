@@ -1,4 +1,14 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block title %}Buscar Receta{% endblock %}
+
+{% block contenido %}
 <h2>Mis Recetas</h2>
+
+<button class="btn btn-warning" onclick="history.back()">
+        ← Volver
+</button>
+
 
 <table class="table table-bordered">
 <tr>
@@ -21,3 +31,4 @@
 </tr>
 {% endfor %}
 </table>
+{% endblock %}

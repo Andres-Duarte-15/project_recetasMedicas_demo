@@ -1,17 +1,31 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block title %}Buscar Receta{% endblock %}
+
+{% block contenido %}
 <h2>Detalle Receta {{ receta.id }}</h2>
 
-<p><b>Médico:</b> {{ receta.nombreMedico }}</p>
-<p><b>Paciente:</b> {{ receta.nombrePaciente }}</p>
-<p><b>Fecha:</b> {{ receta.fechaEmision }}</p>
-<p><b>Estado:</b> {{ receta.estado }}</p>
+<div>
+    <button class="btn btn-warning" onclick="history.back()">
+        ← Volver
+    </button>
+</div>
+
+<div>
+    <p><b>Médico:</b> {{ receta.nombreMedico }}</p>
+    <p><b>Paciente:</b> {{ receta.nombrePaciente }}</p>
+    <p><b>Fecha:</b> {{ receta.fechaEmision }}</p>
+    <p><b>Estado:</b> {{ receta.estado }}</p>
+</div>
 
 <h4>Medicamentos</h4>
 <ul>
 {% for item in receta.items.all %}
-    <li>{{ item.medicamento.nombreMedicamento }} — {{ item.dosis }} — {{ item.duracion }}</li>
+    <li>{{ item.medicamento.nombre_medicamento}} — {{ item.dosis }} — {{ item.duracion }}</li>
 {% endfor %}
 </ul>
 
 {% if user.usuario.rol == "farmaceutico" and receta.estado == "Emitida" %}
     <a class="btn btn-success" href="{% url 'dispensar_receta' receta.id %}">Entregar Medicamentos</a>
 {% endif %}
+{% endblock %}

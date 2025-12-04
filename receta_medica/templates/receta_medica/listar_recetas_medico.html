@@ -1,6 +1,15 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block title %}Buscar Receta{% endblock %}
+
+{% block contenido %}
 <h2>Mis Recetas Emitidas</h2>
 
 <a href="{% url 'crear_receta' %}" class="btn btn-success mb-3">Crear nueva receta</a>
+
+<button class="btn btn-warning" onclick="history.back()">
+        ← Volver
+</button>
 
 <table class="table table-bordered">
 <tr>
@@ -27,3 +36,4 @@
 {% endfor %}
 </table>
 
+{% endblock %}

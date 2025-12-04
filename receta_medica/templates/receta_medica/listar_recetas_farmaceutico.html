@@ -1,3 +1,8 @@
+{% extends "usuarios/base_dashboard.html" %}
+
+{% block title %}Buscar Receta{% endblock %}
+
+{% block contenido %}
 <h2>Recetas Pendientes de Dispensación</h2>
 
 <table class="table table-bordered">
@@ -29,3 +34,5 @@
 </tr>
 {% endfor %}
 </table>
+
+{% endblock %}

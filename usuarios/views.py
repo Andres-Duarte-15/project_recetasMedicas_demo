@@ -61,14 +61,16 @@ def logout_usuario(request):
     return redirect("login_usuario")
 
 @login_required
+@medico_required
 def dashboard_medico(request):
-    # Validación del rol
-    if request.user.rol != "medico":
-        return redirect("login")  # O página 403 personalizada
+    # Validar que el usuario tenga el rol correcto
+    if not hasattr(request.user, "usuario") or request.user.usuario.rol != "medico":
+        return redirect("login_usuario")  # o tu vista 403
 
-    recetas = RecetaMedica.objects.filter(medico=request.user)
+    # Filtrar recetas emitidas por este médico
+    recetas = RecetaMedica.objects.filter(medico=request.user.usuario)
 
-    return render(request, "usuarios/dashboard_medico.html", {
+    return render(request, "usuarios/medico_dashboard.html", {
         "recetas": recetas
     })
 
@@ -76,3 +78,14 @@ def dashboard_medico(request):
 @paciente_required
 def dashboard_paciente(request):
     return render(request, "usuarios/paciente_dashboard.html")
+
+@login_required
+@farmaceutico_required
+def dashboard_farmaceutico(request):
+    return render(request, "usuarios/farmaceutico_dashboard.html")
+
+@login_required
+@medico_required
+def listar_pacientes(request):
+    pacientes = Usuario.objects.filter(rol="paciente")
+    return render(request, "usuarios/listar_pacientes.html", {"pacientes": pacientes})

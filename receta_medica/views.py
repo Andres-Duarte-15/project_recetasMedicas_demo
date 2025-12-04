@@ -23,10 +23,14 @@ def crear_receta(request):
         if receta_form.is_valid() and formset.is_valid():
             receta = receta_form.save(commit=False)
 
-            # Guardar nombres congelados
+            # Asignar médico
             receta.medico = request.user.usuario
-            receta.nombreMedico = request.user.usuario.nombre
-            receta.nombrePaciente = receta.paciente.nombre
+            receta.nombreMedico = f"{request.user.first_name} {request.user.last_name}"
+
+            # Asignar paciente desde el formulario
+            paciente = receta_form.cleaned_data["paciente"]
+            receta.paciente = paciente
+            receta.nombrePaciente = f"{paciente.user.first_name} {paciente.user.last_name}"
 
             receta.save()
 
@@ -48,6 +52,7 @@ def crear_receta(request):
         "form": receta_form,
         "formset": formset
     })
+
 
 @medico_required
 def listar_recetas_medico(request):
@@ -71,10 +76,10 @@ def detalle_receta(request, receta_id):
     receta = get_object_or_404(RecetaMedica, id=receta_id)
 
     # Seguridad: solo el médico que la emitió, el paciente dueño o un farmacéutico pueden verla
-    if (
+    if not(
         request.user != receta.paciente
-        and request.user != receta.medico
-        and request.user.rol != "farmaceutico"
+        or request.user != receta.medico
+        or request.user.usuario.rol != "farmaceutico"
     ):
         return render(request, "usuarios/no_autorizado.html")
 
@@ -124,7 +129,7 @@ def anular_receta(request, receta_id):
     return redirect("listar_recetas_medico")
 
 @farmaceutico_required
-def buscar_recetas(request):
+def buscar_receta(request):
     receta = None
     rut_buscar = request.GET.get("rut")
 

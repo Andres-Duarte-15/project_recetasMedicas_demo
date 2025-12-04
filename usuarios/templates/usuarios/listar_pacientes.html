@@ -1,0 +1,42 @@
+{% extends 'usuarios/base_dashboard.html' %}
+
+{% block titulo %}Listado de Pacientes{% endblock %}
+
+{% block contenido %}
+<h2>Pacientes Registrados</h2>
+<hr>
+
+{% if pacientes %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Nombre de Usuario</th>
+            <th>RUT</th>
+            <th>Email</th>
+            <th>Nombre Real</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in pacientes %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.rut }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ p.user.first_name }} {{ p.user.last_name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-warning">
+    No hay pacientes registrados.
+</div>
+{% endif %}
+
+<a href="{% url 'dashboard_medico' %}" class="btn btn-secondary mt-3">
+    ← Volver al Dashboard
+</a>
+
+{% endblock %}

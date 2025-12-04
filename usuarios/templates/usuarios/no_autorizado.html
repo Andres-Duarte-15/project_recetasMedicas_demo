@@ -1,0 +1,18 @@
+{% extends 'usuarios/base_dashboard.html' %}
+
+{% block titulo %}Acceso no autorizado{% endblock %}
+
+{% block contenido %}
+<div class="container mt-4 text-center">
+
+    <div class="alert alert-danger">
+        <h3 class="fw-bold">Acceso denegado</h3>
+        <p>No tienes permiso para acceder a esta sección del sistema.</p>
+    </div>
+
+    <a href="{% url 'login_usuario' %}" class="btn btn-primary mt-3">
+        Volver al inicio de sesión
+    </a>
+
+</div>
+{% endblock %}
